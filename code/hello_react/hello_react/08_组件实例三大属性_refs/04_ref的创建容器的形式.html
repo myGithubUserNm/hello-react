@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04_ref的创建容器的形式</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <!-- 引入react核心库,核心库必须先于扩展库引入 -->
+    <script src="../js/react.development.js"></script>
+    <!-- 引入react扩展库,核心库引入了才能引入扩展库 -->
+    <script src="../js/react-dom.development.js"></script>
+    <!-- 引入babel,将jsx转为js -->
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class App extends React.Component {
+            state = {
+                count: 0
+            }
+            static propTypes = {
+                
+            }
+            static defaultProps = {
+                
+            }
+            ref1 = React.createRef();
+            ref2 = React.createRef();
+            ref3 = React.createRef();
+
+            handleClick = () => {
+                const text1 = this.ref1.current.value;
+                alert(`${text1}天下第一`);
+            }
+            handleBlur = () => {
+                const text3 = this.ref3.current.value;
+                alert(`${text3}?反弹!`);
+            }
+
+            render() {
+                return (<div>
+                         <input ref={this.ref1} type="text" /><br/>
+                         <input ref={this.ref2} type="text" /><br/>
+                         <button onClick={this.handleClick}>确定?</button>
+                         <input ref={this.ref3} type="text" onBlur={this.handleBlur} />
+                        </div>);
+            }
+        }
+        ReactDOM.render(<App />, document.getElementById('app'));
+    </script>
+</body>
+</html>

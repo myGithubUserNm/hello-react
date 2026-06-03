@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>00_引出生命周期</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <!-- 引入react核心库,核心库必须先于扩展库引入 -->
+    <script src="../js/react.development.js"></script>
+    <!-- 引入react扩展库,核心库引入了才能引入扩展库 -->
+    <script src="../js/react-dom.development.js"></script>
+    <!-- 引入babel,将jsx转为js -->
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class App extends React.Component {
+            state = {
+                opacity: 1
+            }
+            handleClick = () => {
+                ReactDOM.unmountComponentAtNode(document.getElementById('app'))
+            }
+            render() {
+                //假设代码的执行速度是0.1秒,那么就意味着在第0.1秒时创建了个定时器T1
+                //现在我们假设代码的执行速度是0,那么也就是在第0秒时创建了个定时器T1
+                //每次页面变化就会调用render方法,也就是在第2秒时T1执行让opacity减0.1,此时页面变化重新调起render,进入render后又创建了个定时器T2
+                //此时在第4秒时有定时器T1和T2都使opacity减0.1,再次触发调起render,创建了定时器T3和T4
+                console.log(`opacity:${this.state.opacity},time:${Date.now()}`)
+                setInterval(()=>{
+                    if(this.state.opacity <= 0) {
+                        this.setState({opacity: 1})
+                    }
+                    this.setState({
+                        opacity: this.state.opacity - 0.1
+                    })
+                },2000)
+                return (<div>
+                            <h2 style={{opacity: this.state.opacity}}>React学不会怎么办?</h2>
+                            <button onClick={this.handleClick}>确定</button>
+                        </div>)
+            }
+        }
+        ReactDOM.render(<App />, document.getElementById('app'))
+    </script>
+</body>
+</html>

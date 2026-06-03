@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>props简写</title>
+</head>
+<body>
+    <div id="rootDiv1"></div>
+    <div id="rootDiv2"></div>
+    <div id="rootDiv3"></div>
+    <div id="rootDiv4"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+    <script src="../js/prop-types.js"></script>
+
+    <script type="text/babel">
+        // 组件外部定义的方法（逻辑在组件外），通过 this 访问组件实例的 state/props
+        const externalSpeak = function(obj,myProps) {
+            alert(`${obj.background},${myProps.name}${myProps.action}`);
+        }
+
+        class Person extends React.Component {
+            state = {
+                background: "十八路诸侯联席会上"
+            }
+            static propTypes = {
+                name: PropTypes.string,
+                action: PropTypes.func
+            }
+            static defaultProps = {
+                name: "诸侯",
+                // 默认的 speak 也使用箭头函数 + 参数方式，避免 this 指向问题
+                action: (instance,myProps) => {
+                    alert(`${instance.state.background},${myProps.name}说"是的,吃什么啊"`);
+                }
+            }
+            // 内部封装：点击时将组件实例 this 传给外部传入的 speak 方法
+            handleSpeak = () => {
+                this.props.action(this,this.props);
+            }
+            render() {
+                return (
+                    <ul>
+                        <li>姓名:{this.props.name}</li>
+                        {/* 点击按钮 → 调用 handleSpeak → 执行外部传入的 speak(this) → 外部方法通过参数拿到组件实例 */}
+                        <button onClick={this.handleSpeak}>故事</button>
+                    </ul>
+                );
+            }
+        }
+        function action1(instance,myProps) {
+            alert(`${instance.state.background},${myProps.name}温酒斩华雄`);
+        }
+        const p1 = {name: "关羽", action: action1};
+        ReactDOM.render(<Person {...p1}/>, document.getElementById("rootDiv1"));
+        function action2(instance,myProps) {
+            alert(`${instance.state.background},${myProps.name}说:"你走了我们吃什么?"`);
+        }
+        const p2 = {name: "曹操", action: action2};
+        ReactDOM.render(<Person {...p2}/>, document.getElementById("rootDiv2"));
+        ReactDOM.render(<Person/>, document.getElementById("rootDiv3"));
+    </script>
+</body>
+</html>

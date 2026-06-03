@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>state简写方法</title>
+</head>
+<body>
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+    <div id="rootDiv"></div>
+
+    <script type="text/babel">
+        class ArtOfWar extends React.Component {
+            // state作为类的属性,直接初始化,不再在构造器中初始化
+            state = {
+                text : ["骄", "败", "哀", "胜"],
+                textIndex : 0
+            }
+            render() {
+                const {text, textIndex} = this.state;
+                let before = text[textIndex % text.length];
+                let after = text[(textIndex + 1) % text.length];
+                let showText = `${before}兵必${after}`
+                // 标签内的事件绑定的花括号内语法与原生js不同,原生js有小括号,jsx中没有.因为在jsx中你加了小括号就代表去拿这个方法的返回值,即你不触发时间也会调用一次函数
+                return (
+                    <h1 onClick={this.artOfWarShowRule}>{showText}</h1>
+                )
+            }
+            // 箭头函数没有自己的 this,所以在函数内的this继承外层作用域的 this
+            artOfWarShowRule = () => {
+                let {textIndex} = this.state;
+                this.setState({
+                    textIndex : textIndex + 1
+                });
+                console.log(this.state.textIndex);
+            }
+        }
+        ReactDOM.render(<ArtOfWar/>, document.getElementById("rootDiv"));
+    </script>
+</body>
+</html>

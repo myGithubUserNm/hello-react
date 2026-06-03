@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05_react的新生命周期</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <!-- 引入react核心库,核心库必须先于扩展库引入 -->
+    <script src="../js/17.0.1/react.development.js"></script>
+    <!-- 引入react扩展库,核心库引入了才能引入扩展库 -->
+    <script src="../js/17.0.1/react-dom.development.js"></script>
+    <!-- 引入babel,将jsx转为js -->
+    <script src="../js/17.0.1/browser.js"></script>
+
+    <script type="text/babel">
+        class ChildApp extends React.Component {
+            // 1.1 挂载阶段--构造器
+            constructor(props) {
+                console.log('1.1 挂在阶段--构造器 : constructor ')
+                super(props)
+                this.state = {
+                    count : 0
+                }
+            }
+
+            // 自己定义的函数
+            handleClick = () => {
+                this.setState({
+                    count: this.state.count + 1
+                })
+                console.log('this.state.count : ', this.state.count)
+            }
+            death = () => {
+                ReactDOM.unmountComponentAtNode(document.getElementById('app'))
+            }
+            force = () => {
+                this.forceUpdate()
+            }
+
+            // 1.2 挂载阶段--若state一直等于props时使用
+            static getDerivedStateFromProps(props, state) {
+                console.log('1.2 挂载阶段--若state一直等于props时使用 : getDerivedStateFromProps', props, state)
+                return props
+            }
+
+            // 1.4 挂载阶段--组件挂载完成
+            componentDidMount() {
+                console.log('1.4 挂载阶段--组件挂载完成 : componentDidMount ')
+            }
+
+            // 2.1 更新阶段--组件将要接收新的props
+            componentWillReceiveProps(){
+                console.log('2.1 更新阶段--组件将要接收新的props : componentWillReceiveProps ')
+            }
+
+            // 2.2 更新阶段--组件是否应该更新
+            shouldComponentUpdate(){
+                console.log('2.2 更新阶段--组件是否应该更新 : shouldComponentUpdate ')
+                return true
+            }
+
+            // 2.3 更新阶段--组件将要更新
+            componentWillUpdate(){
+                console.log('2.3 更新阶段--组件将要更新 : componentWillUpdate ')
+            }
+
+            // 2.4 更新阶段--在更新前return一个快照,在更新后的钩子中能拿到这个快照值
+            getSnapshotBeforeUpdate(preProps,preState){
+                console.log('2.4 更新阶段--获取更新后的state : getSnapshotBeforeUpdate ', preProps, preState)
+                return "snapshot"
+            }
+
+            // 2.5 更新阶段--组件更新完成
+            componentDidUpdate(preProps,preState,snapshotVlaue){
+                console.log('2.5 更新阶段--组件更新完成 : componentDidUpdate ', preProps, preState, snapshotVlaue)
+            }
+
+            // 3 卸载阶段--组件将要卸载
+            componentWillUnmount() {
+                console.log('3 卸载阶段--组件将要卸载 : componentWillUnmount ')
+            }
+
+            // 1.3/2.5 挂载阶段--render(贯穿生命周期的挂载阶段和更新阶段)
+            render() {
+                console.log('1.3/2.4 挂载阶段--render(贯穿生命周期的挂载阶段和更新阶段) : render ')
+                return (
+                    <div>
+                        <button onClick={this.handleClick}>点击</button>
+                        <button onClick={this.death}>卸载组件</button>
+                        <button onClick={this.force}>点击后调用forceUpdate方法,forceUpdate方法与setState方法类似</button>
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<ChildApp count={108}/>, document.getElementById('app'))
+    </script>
+</body>
+</body>
+</html>

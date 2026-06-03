@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>band</title>
+</head>
+<body>
+    <script type="text/javascript">
+        function demo(){
+            console.log(this);
+        }
+        // demo直接调用就是没有实例对象去调用demo,那给demo绑定实例对象
+        // 那绑定实例对象后的结果还是demo吗?不是,是一个新的函数,所以要用const fu去接一下,然后调用fu,这个时候直接调用就是调用了一个绑定了实例对象的demo
+        const fu = demo.bind({a:1});
+        demo = fu;
+        demo();
+    </script>
+</body>
+</html>

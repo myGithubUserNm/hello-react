@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04_受控组件优化_不使用高阶函数</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        //受控组件:不使用ref的写法
+        class Login extends React.Component {
+
+         state = {
+            username: '',
+            password: ''
+         }  
+
+         saveFormData = (key,event) => {
+            this.setState({
+                [key]: event.target.value
+            })
+         }
+
+         handleSubmit = (event) => {
+            event.preventDefault()//阻止表单的默认行为
+            alert(`用户名：${this.state.username}，密码：${this.state.password}`)
+         }
+         
+         render() {
+            return (
+                <div>
+                    <form  onSubmit={this.handleSubmit}>
+                        用户名<input onChange = {event => this.saveFormData('username', event)} type="text" name="username" />
+                        密码<input onChange = {event => this.saveFormData('password', event)} type="password" name="password" />
+                        <button>登录</button>
+                    </form>
+                </div>
+            )
+         }
+        }
+        ReactDOM.render(<Login />, document.getElementById('app'));
+    </script>
+</body>
+</html>

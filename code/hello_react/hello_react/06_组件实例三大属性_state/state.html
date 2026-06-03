@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>state</title>
+</head>
+<body>
+    <div id="test"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class ArtOfWar extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = {
+                    // text: [{"index" : 1,"value" : "骄"},{"index" : 2,"value" : "败"},{"index":3,"value":"哀"},{"index":4,"value":"胜"}],
+                    text: ["骄", "败", "哀", "胜"]
+                }
+            }
+            render() {
+                const {text} = this.state;
+                let before = text[0];
+                let after = text[1];
+                let showText = `${before}兵必${after}`
+                // 绑定事件方式1demo
+                /*const btn = document.getElementById("test");
+                btn.addEventListener("click", () => {
+                    alert("btn clicked");
+                });*/
+                // 绑定事件方式2demo
+                /*const btn = document.getElementById("test");
+                btn.onclick = () => {
+                    alert("btn clicked");
+                }*/
+                // 绑定事件方式3demo: onClick = {demo} --> React推荐方式
+                
+                return (<div>
+                            <h2 onClick={demo}> {showText} </h2>
+                        </div>);
+            }
+        }
+        ReactDOM.render(<ArtOfWar/>, document.getElementById("test"));
+        function demo(showText) {
+            alert(showText);
+        }
+    </script>
+</body>
+</html>

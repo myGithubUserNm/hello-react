@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="app"><button onclick="handleClick()">点击</button></div>
+    <script type="text/javascript">
+        function handleClick() {
+            let arr = [1, 2, 3]
+            arr = arr.map((item) => {
+                return item + 1
+            })
+            arr = arr.filter((item) => {
+                return item > 1
+            })
+            arr = arr.reduce((prev, item) => {
+                return prev + item
+            })
+            console.log(arr)    
+        }
+    </script>
+</body>
+</html>

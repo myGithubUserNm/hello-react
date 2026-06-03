@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01_key的作用</title>
+</head>
+<body>
+    <div id="test"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class PersonList extends React.Component {
+            state = {
+                persons: [
+                    {id: 1, name : "zhangsan", age: 18},
+                    {id: 2, name : "lisi", age: 19}
+                ]
+            }
+            addWang = () => {
+                const newPerson = {id: 3, name: "wangwu", age: 20}
+                this.setState({
+                    persons: [newPerson,...this.state.persons]
+                })
+            }
+
+            render() {
+                return (
+                    <div>
+                        <h1>Person List</h1>
+                        <button onClick = {this.addWang}>添加一个小王</button>
+                        <ul>
+                            {this.state.persons.map((person,index) => {
+                                return <li key={index}>{`index:${index} - id:${person.id} - name:${person.name} - age:${person.age} ----> index为key`}</li>
+                            })}
+                        </ul>
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<PersonList />, document.getElementById('test'))
+    </script>
+</body>
+</html>

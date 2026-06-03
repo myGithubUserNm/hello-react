@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02_ref的回调形式</title>
+</head>
+<body>
+    <div id="rootDiv"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class StarChasing extends React.Component {
+            attack = () => {
+                const {name} = this;
+                alert(`${name.value}不喜欢你`);
+            }
+
+            doNot = () => {
+                const {doNot} = this;
+                alert(`别${doNot.value}了,这才哪儿到哪儿,以后有你扎心的`);
+            }
+            
+            render() {
+                return (
+                   <div>我喜欢
+                    <input type="text" ref={currentNode => this.name = currentNode} placeholder="请输入姓名"/>
+                    <button onClick={this.attack}>点击</button>
+                    <input type="text" ref={currentNode => this.doNot = currentNode} onBlur={this.doNot} placeholder="请输入心情"/>
+                   </div>
+                );
+            }
+        }
+        ReactDOM.render(<StarChasing/>, document.getElementById("rootDiv"));
+    </script>

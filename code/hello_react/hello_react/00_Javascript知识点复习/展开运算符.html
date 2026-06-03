@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>展开运算符</title>
+</head>
+<body>
+    <script type="text/javascript">
+        let arr1 = [1, 3, 5,7,9];
+        let arr2 = [2, 4, 6, 8,10];
+//1.展开运算符只能展开数组,不能展开对象
+        let arr = [...arr1, ...arr2];
+        console.log(arr);//输出结果[1, 3, 5, 7, 9, 2, 4, 6, 8, 10]
+        console.log(...arr);//输出结果1 3 5 7 9 2 4 6 8 10
+//2.展开运算符可以展开函数参数
+        function fu(...num) {
+            num.reduce((pre, cur) => {
+                console.log('pre' + pre + ' cur' + cur + ' pre + cur' + (pre + cur));
+                return pre + cur;
+            });
+        }
+        fu(...arr);
+//3.展开运算符放在花括号内作为复制对象的ES语法
+        let person = {
+            name : '张三',
+            age : 18
+        };
+        // console.log(...person);  注意!展开运算符不能展开对象
+        let personCopy = {...person};
+        personCopy.name = '李四';
+        console.log(personCopy);
+    </script>
+</body>
+</html>

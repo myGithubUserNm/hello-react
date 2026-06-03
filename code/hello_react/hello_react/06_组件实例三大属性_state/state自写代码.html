@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>state自写代码</title>
+</head>
+<body>
+    <div id="test"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class ArtOfWar extends React.Component {
+            constructor(props) {
+                super(props);
+                this.state = {
+                    text : ["骄", "败", "哀", "胜"],
+                    textIndex : 0
+                };
+
+                this.artOfWarShowRule = this.artOfWarShowRule.bind(this);
+            }
+
+            render() {
+                const {text, textIndex} = this.state;
+                let before = text[textIndex % text.length];
+                let after = text[(textIndex + 1) % text.length];
+                let showText = `${before}兵必${after}`
+                return (
+                    <h1 onClick={this.artOfWarShowRule}>{showText}</h1>
+                )
+            }
+
+            artOfWarShowRule() {
+                let {textIndex} = this.state;
+                this.setState({
+                    textIndex : textIndex + 1
+                });
+                console.log(this.state.textIndex);
+            }
+        }
+        ReactDOM.render(<ArtOfWar/>, document.getElementById("test"));
+        
+    </script>
+</body>
+</html>

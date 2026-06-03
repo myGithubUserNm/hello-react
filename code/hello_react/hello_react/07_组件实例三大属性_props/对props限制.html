@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>对props限制</title>
+</head>
+<body>
+    <div id="rootDiv1"></div>
+    <div id="rootDiv2"></div>
+    <div id="rootDiv3"></div>
+    <div id="rootDiv4"></div>
+    <div id="rootDiv5"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+    <script src="../js/prop-types.js"></script>
+
+    <script type="text/babel">
+        class Person extends React.Component {
+            render() {
+                return (
+                    <ul>
+                        <li>姓名:{this.props.name}</li>
+                        <li>性别:{this.props.sex}</li>
+                        <li>年龄:{this.props.age + 1}</li>
+                    </ul>
+                );
+            }
+        }
+        Person.propTypes = {
+            name: PropTypes.string.isRequired,
+            sex: PropTypes.string,
+            age: PropTypes.number,
+            speak: PropTypes.func
+        }
+        Person.defaultProps = {
+            sex: "不男不女",
+            age: 18
+        }
+        // 正常情况
+        const p1 = {name: "张三", sex: "男", age: 30};
+        ReactDOM.render(<Person {...p1}/>, document.getElementById("rootDiv1"));
+        const p2 = {name: "李四", age: 30};
+        ReactDOM.render(<Person {...p2}/>, document.getElementById("rootDiv2"));
+        ReactDOM.render(<Person name="王五"/>, document.getElementById("rootDiv3"));
+
+        function speak() {
+            alert("speak");
+        }
+        const p4 = {name : "赵六",speak};
+        ReactDOM.render(<Person {...p4}/>, document.getElementById("rootDiv4"));
+        
+        ReactDOM.render(<Person name="佩七" speak={speak}/>, document.getElementById("rootDiv5"));
+    </script>
+</body>
+</html>

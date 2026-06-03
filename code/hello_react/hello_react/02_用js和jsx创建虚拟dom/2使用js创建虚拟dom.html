@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2使用js创建虚拟dom</title>
+</head>
+<body>
+    <!-- 准备好一个容器 -->
+    <div id="test"></div>
+
+    <!-- 引入react核心库,核心库必须先于扩展库引入 -->
+    <script src="../js/react.development.js"></script>
+    <!-- 引入react扩展库,核心库引入了才能引入扩展库 -->
+    <script src="../js/react-dom.development.js"></script>
+    <!-- 引入babel,将jsx转为js -->
+    <script src="../js/babel.min.js"></script>
+
+
+
+    <!-- script标签中,type的默认值是text/javascript,这里我们写的是jsx不是js,所以要用babel翻译为js -->
+    <script type="text/babel">
+        // 定义一个虚拟DOM
+        const a = React.createElement("h1", {id: "text"}, React.createElement("span", {}, "Hello, React!"));
+        // 渲染虚拟DOM到真实页面,参数1为自定义的虚拟DOM,参数2为容器
+        ReactDOM.render(a, document.getElementById("test")); 
+    </script>
+</body>
+</html>

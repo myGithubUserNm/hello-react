@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>01_ref的字符串形式</title>
+</head>
+<body>
+    <div id="rootDiv"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        // 字符串类型效率不高,是过时的api
+        class StarChasing extends React.Component {
+            attack = () => {
+                const name = this.refs.name.value;
+                alert(`${name}不喜欢你`);
+            }
+            doNot = () => {
+                const doNot = this.refs.doNot.value;
+                alert(`别${doNot}了,这才哪儿到哪儿,以后有你扎心的`);
+            }
+            render() {
+                return (
+                   <biz>我喜欢
+                    <input type="text" ref="name" placeholder="请输入姓名"/>
+                    <button onClick={this.attack}>点击</button>
+                    <input type="text" ref="doNot" onBlur={this.doNot} placeholder="请输入心情"/>
+                   </biz>
+                );
+            }
+        }
+        ReactDOM.render(<StarChasing/>, document.getElementById("rootDiv"));
+    </script>
+</body>
+</html>

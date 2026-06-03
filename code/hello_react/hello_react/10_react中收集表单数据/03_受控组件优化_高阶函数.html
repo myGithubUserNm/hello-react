@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03_受控组件优化_高阶函数</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        //受控组件:不使用ref的写法
+        class Login extends React.Component {
+
+         state = {
+            username: '',
+            password: ''
+         }  
+
+         saveFormData = (key) => {
+            
+            return (event) => {
+                // 这里的key的中括号是ES6的语法糖,一个对象的属性名不是写死的是灵活的,就用中括号
+                this.setState({
+                    [key]: event.target.value
+                })
+                //这就是函数的柯里化,函数里边套函数,每一层都有入参,所有的入参在最里层使用
+                //现在这个柯里化函数第一层使我们自己调用的,第二层是react给调用的,如果整个都是我们自己调用的,那写法就是saveFormData(key)(event)
+            }
+         }
+
+         handleSubmit = (event) => {
+            event.preventDefault()//阻止表单的默认行为
+            alert(`用户名：${this.state.username}，密码：${this.state.password}`)
+         }
+         
+         render() {
+            return (
+                <div>
+                    <form  onSubmit={this.handleSubmit}>
+                        用户名<input onChange = {this.saveFormData('username')} type="text" name="username" />
+                        密码<input onChange = {this.saveFormData('password')} type="password" name="password" />
+                        <button>登录</button>
+                    </form>
+                </div>
+            )
+         }
+        }
+        ReactDOM.render(<Login />, document.getElementById('app'));
+    </script>
+</body>
+</html>

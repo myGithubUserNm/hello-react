@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03_ref的回调形式中内联函数的执行次数问题</title>
+</head>
+
+<body>
+    <div id="rootDiv"></div>
+
+    <script src="../js/react.development.js"></script>
+    <script src="../js/react-dom.development.js"></script>
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class StarChasing extends React.Component {
+            // 先定义一个state,通过改变state中的属性来控制DOM的变化,DOM变化就会重新进行渲染
+            state = {
+                bool: false
+            }
+            change = () => {
+                const bool = this.state.bool
+                this.setState({
+                    bool: !bool
+                });
+            }
+
+            sout = () => {
+                const {input} = this;
+                alert(`你输入的内容是:${input.value}`);
+            }
+            save = (currentNode) => {
+                this.input = currentNode;
+                console.log('@',currentNode);
+            }
+
+            render(){
+                return (
+                    <div>
+                       <h1>{this.state.bool ? "再见" : "不见"}</h1><button onClick={this.change}>点击重新渲染DOM</button> <br/>
+                       {/**<input type="text" ref={(c) => {this.input = c;console.log('@',c)}} /><button onClick={this.sout}>点击输入input中的内容</button>*/}
+                       <input type="text" ref={this.save} /><button onClick={this.sout}>点击输入input中的内容</button>
+
+                    </div>
+                )
+            }
+            //页面初始化时,控制台会打印出@及input标签;当change方法使页面重新渲染时,控制台会打印两次,第一次为@及null,第二次为@及input标签
+            //解释:初始化时React看到你在标签中写了个方法,React就帮你调用下方法,这时候这个方法是一个方法实例.
+            //页面重新渲染时,React会先丢弃这个方法实例,这时候这个方法实例就变成了null,然后再重新创建这个方法实例,这时候就有值了
+            //注意:这样对使用没有任何影响,只是说React有这个现象
+            //如果不想要出现这样的问题,可以用类的绑定函数的形式来写
+
+
+        }
+        ReactDOM.render(<StarChasing />, document.getElementById("rootDiv"));
+    </script>

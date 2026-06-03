@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>02_引出生命周期问题解决</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <!-- 引入react核心库,核心库必须先于扩展库引入 -->
+    <script src="../js/react.development.js"></script>
+    <!-- 引入react扩展库,核心库引入了才能引入扩展库 -->
+    <script src="../js/react-dom.development.js"></script>
+    <!-- 引入babel,将jsx转为js -->
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class App extends React.Component {
+            state = {
+                opacity: 1
+            }
+            handleClick = () => {
+                ReactDOM.unmountComponentAtNode(document.getElementById('app'))
+            }
+            componentDidMount() {
+                this.timer = setInterval(()=>{
+                    if(this.state.opacity <= 0) {
+                        this.setState({opacity: 1})
+                    }
+                    this.setState({
+                        opacity: this.state.opacity - 0.1
+                    })
+                }, 200)
+            }
+            componentWillUnmount() {
+                clearInterval(this.timer)
+            }
+            render() {
+                 console.log(`opacity:${this.state.opacity},time:${Date.now()}`)
+                return (
+                    <div>
+                        <h2 style={{opacity: this.state.opacity}}>React学不会怎么办?</h2>
+                        <button onClick={this.handleClick}>确定</button>
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<App />, document.getElementById('app'))
+    </script>
+</body>
+</html>

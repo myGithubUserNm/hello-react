@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>04_react的旧生命周期_父子组件的更新阶段</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <!-- 引入react核心库,核心库必须先于扩展库引入 -->
+    <script src="../js/react.development.js"></script>
+    <!-- 引入react扩展库,核心库引入了才能引入扩展库 -->
+    <script src="../js/react-dom.development.js"></script>
+    <!-- 引入babel,将jsx转为js -->
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        class Parent extends React.Component {
+
+            state = {
+                    parentComponentStateField: '父组件的state字段--变更前'
+                }
+            handleClick = () => {
+                this.setState({
+                    parentComponentStateField: '父组件的state字段--变更后'
+                })
+            }
+            render() {
+                return (
+                    <div>
+                        <h1>父组件</h1>
+                        <button onClick = {this.handleClick}>点击修改父组件的state字段</button>
+                        <Child parentComponentStateField={this.state.parentComponentStateField}/>
+                    </div>
+                )
+            }
+        }
+
+        class Child extends React.Component {
+
+            // 1.2 挂载阶段--组件将要挂载
+            componentWillMount() {
+                console.log('1.2 挂载阶段--组件将要挂载 : componentWillMount ----> this is ChildApp')
+            }
+
+            // 1.4 挂载阶段--组件挂载完成
+            componentDidMount() {
+                console.log('1.4 挂载阶段--组件挂载完成 : componentDidMount ----> this is ChildApp')
+            }
+
+            // 2.1 更新阶段--组件将要接收新的props
+            componentWillReceiveProps(props){
+                console.log('2.1 更新阶段--组件将要接收新的props : componentWillReceiveProps ----> this is ChildApp', props)
+            }
+
+            // 2.2 更新阶段--组件是否应该更新
+            shouldComponentUpdate(){
+                console.log('2.2 更新阶段--组件是否应该更新 : shouldComponentUpdate ----> this is ChildApp')
+                return true
+            }
+
+            // 2.3 更新阶段--组件将要更新
+            componentWillUpdate(){
+                console.log('2.3 更新阶段--组件将要更新 : componentWillUpdate ----> this is ChildApp')
+            }
+
+            // 2.5 更新阶段--组件更新完成
+            componentDidUpdate(preProps,preState){
+                console.log('2.5 更新阶段--组件更新完成 : componentDidUpdate ----> this is ChildApp', preProps, preState)
+            }
+
+            // 3 卸载阶段--组件将要卸载
+            componentWillUnmount() {
+                console.log('3 卸载阶段--组件将要卸载 : componentWillUnmount ----> this is ChildApp')
+            }
+
+            render() {
+                const {parentComponentStateField} = this.props
+                console.log('child', parentComponentStateField)
+                return (
+                    <div>
+                        <h1>子组件</h1>
+                        <h1>{`我是子组件,接收到了来自父组件的parentComponentStateField: ${parentComponentStateField}`}</h1>
+                    </div>
+                )
+            }
+        }
+
+        ReactDOM.render(
+            <Parent />,
+            document.getElementById('app')
+        )
+    </script>
+</body>
+</html>

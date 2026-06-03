@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>03_react的旧生命周期</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <!-- 引入react核心库,核心库必须先于扩展库引入 -->
+    <script src="../js/react.development.js"></script>
+    <!-- 引入react扩展库,核心库引入了才能引入扩展库 -->
+    <script src="../js/react-dom.development.js"></script>
+    <!-- 引入babel,将jsx转为js -->
+    <script src="../js/babel.min.js"></script>
+
+    <script type="text/babel">
+        class ChildApp extends React.Component {
+            // 1.1 挂载阶段--构造器
+            constructor(props) {
+                console.log('1.1 挂在阶段--构造器 : constructor ----> this is ChildApp')
+                super(props)
+                this.state = {
+                    count : 0
+                }
+            }
+
+            // 自己定义的函数
+            handleClick = () => {
+                this.setState({
+                    count: this.state.count + 1
+                })
+                console.log('this.state.count : ', this.state.count)
+            }
+            death = () => {
+                ReactDOM.unmountComponentAtNode(document.getElementById('app'))
+            }
+            force = () => {
+                this.forceUpdate()
+            }
+
+            // 1.2 挂载阶段--组件将要挂载
+            componentWillMount() {
+                console.log('1.2 挂载阶段--组件将要挂载 : componentWillMount ----> this is ChildApp')
+            }
+
+            // 1.4 挂载阶段--组件挂载完成
+            componentDidMount() {
+                console.log('1.4 挂载阶段--组件挂载完成 : componentDidMount ----> this is ChildApp')
+            }
+
+            // 2.1 更新阶段--组件将要接收新的props
+            componentWillReceiveProps(){
+                console.log('2.1 更新阶段--组件将要接收新的props : componentWillReceiveProps ----> this is ChildApp')
+            }
+
+            // 2.2 更新阶段--组件是否应该更新
+            shouldComponentUpdate(){
+                console.log('2.2 更新阶段--组件是否应该更新 : shouldComponentUpdate ----> this is ChildApp')
+                return true
+            }
+
+            // 2.3 更新阶段--组件将要更新
+            componentWillUpdate(){
+                console.log('2.3 更新阶段--组件将要更新 : componentWillUpdate ----> this is ChildApp')
+            }
+
+            // 2.5 更新阶段--组件更新完成
+            componentDidUpdate(){
+                console.log('2.5 更新阶段--组件更新完成 : componentDidUpdate ----> this is ChildApp')
+            }
+
+            // 3 卸载阶段--组件将要卸载
+            componentWillUnmount() {
+                console.log('3 卸载阶段--组件将要卸载 : componentWillUnmount ----> this is ChildApp')
+            }
+
+            // 1.3/2.4 挂载阶段--render(贯穿生命周期的挂载阶段和更新阶段)
+            render() {
+                console.log('1.3/2.4 挂载阶段--render(贯穿生命周期的挂载阶段和更新阶段) : render ----> this is ChildApp')
+                return (
+                    <div>
+                        <button onClick={this.handleClick}>点击</button>
+                        <button onClick={this.death}>卸载组件</button>
+                        <button onClick={this.force}>点击后调用forceUpdate方法,forceUpdate方法与setState方法类似</button>
+                    </div>
+                )
+            }
+        }
+        ReactDOM.render(<ChildApp />, document.getElementById('app'))
+    </script>
+</body>
+</body>
+</html>
